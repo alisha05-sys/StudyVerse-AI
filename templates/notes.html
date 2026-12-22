@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Notes | StudyVerse AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/notes.css') }}">
+</head>
+
+<body>
+
+    <div class="notes-container">
+
+        <header class="notes-header">
+            <div>
+                <p class="eyebrow">YOUR STUDY SPACE</p>
+                <h1>My Notes</h1>
+                <p class="subtitle">All your AI-generated study notes, in one place.</p>
+            </div>
+
+            <a href="/dashboard" class="back-btn">← Dashboard</a>
+        </header>
+
+        <section class="notes-overview">
+            <div>
+                <h2>Your Notes Library</h2>
+                <p id="notes-count">Loading your notes...</p>
+            </div>
+
+            <input
+                type="text"
+                id="search-notes"
+                placeholder="Search your notes..."
+            >
+        </section>
+
+        <section id="notes-list" class="notes-grid">
+            <p>Loading notes...</p>
+        </section>
+
+    </div>
+
+    <!-- Note Reading Modal -->
+    <div id="note-modal" class="note-modal">
+
+        <div class="modal-content">
+
+            <button id="close-modal" class="close-btn">&times;</button>
+
+            <p class="eyebrow">YOUR STUDY NOTES</p>
+
+            <h2 id="modal-title">Note Details</h2>
+
+            <div id="modal-date"></div>
+
+            <h3>Original Material</h3>
+            <p id="modal-original"></p>
+
+            <h3>AI Generated Notes</h3>
+            <div id="modal-generated" class="generated-content"></div>
+
+        </div>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/notes.js') }}"></script>
+
+</body>
+</html>

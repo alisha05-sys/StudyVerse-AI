@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyVerse AI | Pomodoro Timer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/pomodoro.css') }}">
+</head>
+<body>
+    <header>
+        <h1>StudyVerse AI</h1>
+        <p>Your personal study space</p>
+    </header>
+
+    <main>
+        <section id="pomodoro">
+            <h2> Pomodoro Timer</h2>
+            <p> Stay focused. One session at a time.</p>
+
+            <div id="timer-modes">
+                <button id="focus-mode">Focus</button>
+                <button id="short-break-mode">Short Break</button>
+                <button id="long-break-mode">Long Break</button>
+
+                <div id="timer-display">
+                    <h2 id="time">50:00</h2>
+                    <p id="timer-status">Ready to focus</p>
+                </div>
+
+                <div id="timer-controls">
+                    <button id="start-btn">Start</button>
+                    <button id="pause-btn">Pause</button>
+                    <button id="reset-btn">Reset</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>Small steps. Big progress. 💕</p>
+    </footer>
+
+    
+<script src="{{ url_for('static', filename='js/pomodoro.js') }}"></script>
+
+    
+</body>
+</html>

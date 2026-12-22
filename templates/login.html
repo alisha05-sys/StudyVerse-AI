@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Welcome Back | StudyVerse AI</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+
+<body>
+
+    <main class="page-layout">
+
+        <!-- Left: StudyVerse introduction -->
+        <section class="hero-panel">
+            <a class="brand" href="/">
+                <span class="brand-icon">✿</span>
+                <span>StudyVerse <span class="brand-ai">AI</span></span>
+            </a>
+
+            <div class="hero-copy">
+                <span class="eyebrow">YOUR PERSONAL STUDY SPACE</span>
+                <h1>Make space for<br>your <em>best work.</em></h1>
+                <p>A calmer way to plan, focus, and grow.</p>
+
+                <div class="study-art" aria-label="Study desk illustration">
+                    <div class="sun-shape"></div>
+                    <div class="plant">🌿</div>
+
+                    <div class="book-stack">
+                        <div class="book book-one">Better Habits</div>
+                        <div class="book book-two">Bigger Dreams</div>
+                        <div class="book book-three">Brighter Future</div>
+                    </div>
+
+                    <div class="open-book">
+                        <span>✧</span>
+                        <span>✧</span>
+                        <span>✧</span>
+                    </div>
+
+                    <div class="study-note">
+                        <strong>Today's intentions</strong>
+                        <p>✓ Plan</p>
+                        <p>✓ Focus</p>
+                        <p>✓ Grow</p>
+                    </div>
+
+                    <span class="sparkle sparkle-one">✦</span>
+                    <span class="sparkle sparkle-two">✧</span>
+                </div>
+            </div>
+
+            <p class="hero-footer">
+                <span>✳</span> Your journey, one session at a time.
+            </p>
+        </section>
+
+        <!-- Right: Login form -->
+        <section class="form-panel">
+            <div class="login-card">
+
+                <div class="card-mark">✿</div>
+
+                <p class="card-eyebrow">IT'S GOOD TO HAVE YOU BACK</p>
+                <h2>Welcome back<span class="period">.</span></h2>
+                <p class="card-description">
+                    Pick up where you left off.
+                </p>
+
+                <form id="login-form">
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email"
+                            required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" name="password" placeholder="Enter your password"
+                            autocomplete="current-password" required>
+                    </div>
+
+                    <button type="submit" id="login-btn">
+                        <span>Continue to your space</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p id="login-message" role="status" aria-live="polite"></p>
+                </form>
+
+                <a href="/google/login" class="google-login-btn">
+                    <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google logo">
+                    <span>Continue with Google</span>
+                </a>
+
+                <div class="signup-divider">
+                    <span></span>
+                    <span>YOUR NEXT CHAPTER STARTS HERE</span>
+                    <span></span>
+                </div>
+
+                <p class="signup-text">
+                    New to StudyVerse?
+                    <a href="/register">Create an account ↗</a>
+                </p>
+
+                <p class="privacy-note">A little progress is still progress. 🌱</p>
+            </div>
+        </section>
+
+    </main>
+    <script src="{{ url_for('static', filename='js/login.js') }}"></script>
+
+</body>
+
+</html>

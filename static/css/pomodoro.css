@@ -1,0 +1,274 @@
+
+/* ===== StudyVerse AI: Sage Study Theme ===== */
+
+:root {
+    --sage: #789681;
+    --sage-dark: #4f6b57;
+    --sage-light: #e3ebe2;
+    --cream: #faf8f1;
+    --white: #ffffff;
+    --lavender: #e9e2f4;
+    --rose: #d9a8a7;
+    --text: #303b32;
+    --muted: #788078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background:
+        radial-gradient(ellipse at top left, #e7eddf 0%, transparent 45%),
+        var(--cream);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 32px 20px;
+}
+
+header {
+    max-width: 1100px;
+    margin: 0 auto 55px;
+}
+
+header h1 {
+    font-size: 28px;
+    letter-spacing: -1px;
+    color: var(--sage-dark);
+}
+
+header p {
+    margin-top: 6px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+footer {
+    max-width: 1100px;
+    margin: 55px auto 0;
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ===== Pomodoro Hero Section ===== */
+
+#pomodoro {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 42px 30px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.72);
+    border: 1px solid rgba(120, 150, 129, 0.2);
+    border-radius: 32px;
+    box-shadow:
+        0 24px 60px rgba(69, 91, 72, 0.09),
+        0 4px 12px rgba(69, 91, 72, 0.04);
+    position: relative;
+    overflow: hidden;
+}
+
+/* A soft sage glow at the top */
+
+#pomodoro::before {
+    content: "";
+    position: absolute;
+    top: -90px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 280px;
+    height: 180px;
+    background: #dce8dc;
+    filter: blur(65px);
+    border-radius: 50%;
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+#pomodoro h2 {
+    position: relative;
+    font-size: 34px;
+    letter-spacing: -1.2px;
+    color: var(--sage-dark);
+}
+
+#pomodoro > p {
+    position: relative;
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* ===== Timer Mode Selectors ===== */
+
+#timer-modes {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 30px 0 26px;
+}
+
+#timer-modes button {
+    border: 1px solid #dce5d9;
+    background: #f5f6ef;
+    color: #526c58;
+    padding: 11px 22px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+#timer-modes button:hover {
+    background: #e3ebe2;
+    border-color: #a8bea9;
+    transform: translateY(-2px);
+}
+
+/* ===== Timer Display ===== */
+
+#timer-display {
+    position: relative;
+    margin: 0 auto 28px;
+    padding: 30px 20px;
+    max-width: 440px;
+    background: linear-gradient(135deg, #edf2e9, #f7f4ec);
+    border: 1px solid #e1e8dc;
+    border-radius: 26px;
+}
+
+#timer-display #time {
+    font-size: clamp(56px, 8vw, 82px);
+    font-weight: 700;
+    letter-spacing: -3px;
+    line-height: 1.15;
+    font-variant-numeric: tabular-nums;
+    color: #4f6b57;
+}
+
+#timer-status {
+    margin-top: 12px;
+    color: #788078;
+    font-size: 14px;
+}
+
+/* ===== Start, Pause & Reset ===== */
+
+#timer-controls {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+#timer-controls button {
+    padding: 13px 28px;
+    border-radius: 50px;
+    border: 1px solid transparent;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        background 0.2s ease;
+}
+
+#start-btn {
+    background: #587760;
+    color: #ffffff;
+    box-shadow: 0 6px 16px rgba(79, 107, 87, 0.22);
+}
+
+#start-btn:hover {
+    background: #45634d;
+    transform: translateY(-2px);
+    box-shadow: 0 9px 20px rgba(79, 107, 87, 0.28);
+}
+
+#pause-btn {
+    background: #eee8f5;
+    color: #6d5a86;
+    border-color: #e1d7ee;
+}
+
+#pause-btn:hover {
+    background: #e3d9ef;
+    transform: translateY(-2px);
+}
+
+#reset-btn {
+    background: #f8eeeb;
+    color: #956b64;
+    border-color: #efdfda;
+}
+
+#reset-btn:hover {
+    background: #f1e0da;
+    transform: translateY(-2px);
+}
+
+#timer-controls button:active,
+#timer-modes button:active {
+    transform: translateY(0);
+}
+
+/* ===== Keyboard Focus & Small Screens ===== */
+
+#timer-controls button:focus-visible,
+#timer-modes button:focus-visible {
+    outline: 3px solid #a8bea9;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 24px 14px;
+    }
+
+    header {
+        margin-bottom: 35px;
+    }
+
+    #pomodoro {
+        padding: 34px 18px;
+        border-radius: 26px;
+    }
+
+    #pomodoro h2 {
+        font-size: 28px;
+    }
+
+    #timer-modes {
+        gap: 8px;
+    }
+
+    #timer-modes button {
+        padding: 10px 15px;
+    }
+
+    #timer-display {
+        padding: 26px 12px;
+    }
+
+    #timer-controls {
+        gap: 9px;
+    }
+
+    #timer-controls button {
+        padding: 12px 22px;
+    }
+}

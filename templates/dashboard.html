@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | StudyVerse AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/dashboard.css') }}">
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+
+            <h2 class="logo">StudyVerse<span>.</span></h2>
+
+            <nav>
+                <a href="/dashboard" class="active">Dashboard</a>
+                <a href="/pomodoro">Pomodoro</a>
+                <a href="/study-plans-page">Study Plans</a>
+                <a href="/notes">My Notes</a>
+            </nav>
+
+            <form action="/logout" method="POST">
+                <button type="submit" class="logout-link">Sign out</button>
+            </form>
+
+        </aside>
+
+
+        <!-- Main Dashboard -->
+        <main class="main-content">
+
+            <!-- Welcome Section -->
+            <header class="welcome-section">
+
+                <div>
+                    <p class="eyebrow">YOUR PERSONAL STUDY SPACE</p>
+
+                    <h1>
+                        Welcome back, {{ user.name }}!
+                    </h1>
+
+                    <p class="subtitle">
+                        A little progress every day adds up.
+                        Let's make today count.
+                    </p>
+                </div>
+
+            </header>
+
+
+            <!-- Statistics Cards -->
+            <section class="stats-grid">
+
+                <div class="stat-card">
+                    <p>Total Study Plans</p>
+                    <h2>{{ plan_stats.total_plans }}</h2>
+                    <span>Your learning goals</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Completed Focus Sessions</p>
+                    <h2>{{ focus_stats.completed_sessions }}</h2>
+                    <span>Sessions completed</span>
+                </div>
+
+                <div class="stat-card">
+                    <p>Total Focus Time</p>
+                    <h2>
+                        {{ (focus_stats.total_focus_minutes // 60) }}h
+                        {{ (focus_stats.total_focus_minutes % 60) }}m
+                    </h2>
+                    <span>Time spent focusing</span>
+                </div>
+
+            </section>
+
+
+            <!-- Quick Actions -->
+            <section class="quick-actions">
+
+                <h2>Quick actions</h2>
+
+                <div class="action-grid">
+
+                    <a href="/pomodoro" class="action-card">
+                        <h3>Focus Timer</h3>
+                        <p>Start a focused study session.</p>
+                        <span>Start focusing →</span>
+                    </a>
+
+                    <!-- Corrected Study Plans Link -->
+                    <a href="/study-plans-page" class="action-card">
+                        <h3>Study Plans</h3>
+                        <p>Stay organised with your learning goals.</p>
+                        <span>View plans →</span>
+                    </a>
+
+                    <a href="/notes" class="action-card">
+                        <h3>AI Notes</h3>
+                        <p>Access your AI-generated study notes.</p>
+                        <span>View notes →</span>
+                    </a>
+
+                </div>
+
+            </section>
+
+
+            <!-- Recent Activity -->
+            <section class="recent-activity">
+
+                <h2>Recent activity</h2>
+
+                {% if recent_sessions %}
+
+                <div class="activity-list">
+
+                    {% for item in recent_sessions %}
+
+                    <div class="activity-item">
+
+                        <div>
+                            <h3>
+                                {{ item.session_type.replace('_', ' ').title() }}
+                            </h3>
+
+                            <p>
+                                {{ item.duration_minutes }} minutes
+                            </p>
+
+                            <p class="activity-date">
+                                {{ item.started_at.strftime('%d %b %Y, %I:%M %p') }}
+                            </p>
+                        </div>
+
+                        <span class="status">
+                            {% if item.completed %}
+                            Completed
+                            {% else %}
+                            Incomplete
+                            {% endif %}
+                        </span>
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <p class="empty-message">
+                    No study sessions yet. Your progress will appear here!
+                </p>
+
+                {% endif %}
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+
+</html>

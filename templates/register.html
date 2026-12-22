@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Create Account | StudyVerse AI</title>
+
+    <link rel="stylesheet"
+      href="{{ url_for('static', filename='css/register.css') }}">
+</head>
+
+<body>
+
+    <main class="register">
+
+        <section class="register-card">
+
+            <div class="register-content">
+
+                <p class="eyebrow">YOUR STUDY JOURNEY STARTS HERE</p>
+
+                <h1>Create your space<span>.</span></h1>
+
+                <p class="register-description">
+                    A fresh start, a calmer mind, and a smarter way to study.
+                </p>
+
+                <form id="register-form">
+
+                    <div class="form-group">
+                        <label for="name">Full name</label>
+                        <input
+                            type="text"
+                            id="name"
+                            name="name"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email address</label>
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="you@example.com"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Create a password"
+                            autocomplete="new-password"
+                            minlength="8"
+                            required
+                        >
+                    </div>
+
+                    <button type="submit" id="register-btn">
+                        <span>Create your account</span>
+                        <span class="button-arrow">→</span>
+                    </button>
+
+                    <p id="register-message"
+                       role="status"
+                       aria-live="polite"></p>
+
+                </form>
+
+                <p class="signup-text">
+                    Already have an account?
+                    <a href="/login">Sign in ↗</a>
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='js/register.js') }}"></script>
+
+</body>
+</html>
+```
