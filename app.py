@@ -31,7 +31,10 @@ app.register_blueprint(notes_bp)
 
 @app.route("/")
 def home():
-    return "StudyVerse Ai is running"
+    if "user_id" in session:
+        return redirect("/dashboard")
+
+    return redirect("/login")
 
 
 @app.route("/pomodoro")
